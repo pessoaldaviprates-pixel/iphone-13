@@ -1523,12 +1523,22 @@
      partida sem pausar nada — o jogo continua desenhando atrás.
      ===================================================================== -->
 <div class="estacao" id="estacao">
+  <!-- O VÉU. A gaveta dos canais abre POR CIMA do próprio ☰ que a abriu,
+       então o segundo toque nunca chegava nele e não dava para fechar de
+       volta. Este véu cobre o resto da tela enquanto ela está aberta:
+       tocar fora fecha, que é o que a mão faz sozinha. -->
+  <div class="est-veu" id="est-veu"></div>
   <div class="est-lado" id="est-lado"></div>
 
   <div class="est-meio">
     <div class="est-cab" id="est-cab"></div>
     <div class="est-msgs" id="est-msgs"></div>
     <div class="est-barra">
+      <!-- a lista de quem dá para marcar sobe de dentro da barra: ela é
+           posicionada por cima do campo, e por isso mora AQUI, onde há
+           um position:relative para ela se pendurar -->
+      <div class="est-arroba" id="est-arroba"></div>
+      <button class="est-emoji-b" id="est-mais" aria-label="Enquete, evento e mais">＋</button>
       <button class="est-emoji-b" id="est-emoji" aria-label="Emojis">🙂</button>
       <div class="est-emojis" id="est-emojis"></div>
       <input id="est-campo" maxlength="300" placeholder="Escreva aqui… use @ para chamar alguém"
@@ -1536,6 +1546,11 @@
       <button class="est-enviar" id="est-enviar" aria-label="Enviar">➤</button>
     </div>
   </div>
+
+  <!-- QUEM ESTÁ JOGANDO AGORA: a coluna da direita da imagem de
+       referência. Só aparece no computador, onde sobra largura; no
+       celular esta mesma lista já mora na gaveta da esquerda. -->
+  <aside class="est-direita" id="est-direita"></aside>
 
   <button class="est-fechar" id="est-fechar" aria-label="Fechar a estação">✕</button>
   <div class="est-aviso" id="est-aviso"></div>

@@ -857,7 +857,70 @@ async function nuvemEnviar(forcar) {
        a moldura nao decorava nada. */
     vip: (function () { try { return !!temVip(); } catch (e) { return false; } })(),
     moldura: (function () { try { return molduraAtual(); } catch (e) { return "nenhuma"; } })(),
-    atualizado: agora
+    /* O PERFIL TEM QUE SAIR DAQUI, senão ele decora só a própria tela.
+       Foi exatamente o que já aconteceu com o VIP e com a moldura: o
+       desenho esperava um dado que ninguém enviava, e quem pagou não
+       aparecia diferente para mais ninguém. Vai o NÍVEL e o que a pessoa
+       escolheu — quem lê decide o que vale, porque o nível pode ter
+       acabado no caminho. */
+    neo: (function () { try { return neoNivel(); } catch (e) { return "nenhum"; } })(),
+    perfil: (function () {
+      try {
+        /* VAI O PERFIL INTEIRO, e não seis campos escolhidos a dedo.
+           Aqui estavam listados bio, pronomes, cor, efeito, fundo e
+           avatar. Tudo o que entrou depois -- a foto, o banner, a fonte
+           do nome, o ícone de estado, as duas cores, o ângulo, a
+           textura, os interesses, os blocos -- ficava salvo no aparelho
+           e NUNCA saía dele. Quer dizer: a pessoa personalizava o perfil
+           e só ela via. "Troquei a foto e não aparece" e "o ícone de
+           estado não funciona" eram a mesma linha de código.
+
+           É o mesmo erro que o comentário logo acima já descrevia sobre
+           o VIP e a moldura, cometido de novo três campos depois. Por
+           isso agora a lista não existe: o que está no PERFIL_PADRAO vai,
+           e quem acrescentar um campo lá não precisa lembrar de nada.
+
+           Cabe: são uns trinta campos curtos (ids de uma palavra e
+           números pequenos), e a bio -- a única coisa comprida -- já
+           viajava aqui desde sempre. A FOTO continua fora: o que vai é a
+           marca dela, que é um número. */
+        const p = perfilMeu();
+        const fora = {};
+        for (const k in PERFIL_PADRAO) {
+          const v = p[k];
+          if (v === undefined || v === null || v === "") continue;   // vazio não ocupa lugar
+          fora[k] = v;
+        }
+        return fora;
+      } catch (e) { return null; }
+    })(),
+    /* PRESENÇA. O "onde" já dizia em que tela a pessoa está; isto diz se
+       ela quer ser incomodada. Vai também por qual aparelho, porque
+       saber que alguém está no celular muda o que você espera: quem está
+       no telefone responde devagar, e isso evita cobrança à toa. */
+    presenca: (function () { try { return presencaAgora(); } catch (e) { return "online"; } })(),
+    aparelho: (function () {
+      try { return matchMedia("(max-width: 780px)").matches ? "celular" : "computador"; }
+      catch (e) { return "computador"; }
+    })(),
+    recado: (function () { try { return recadoMeu(); } catch (e) { return null; } })(),
+    /* a tag do servidor adotado viaja junto: é ela que aparece do lado do
+       nome para todo mundo, e o "sid" é o que faz clicar nela abrir o
+       servidor certo */
+    tagServidor: save.tagServidor || "",
+    tagNome: (function () {
+      try { const t = srvMinhaTagInfo(); return t ? t.tag : ""; } catch (e) { return ""; }
+    })(),
+    /* O INVISÍVEL MENTE O RELÓGIO, e é de propósito.
+       Mandar "estou invisível" e torcer para o outro lado respeitar não
+       é esconder: qualquer um lendo o banco direto veria a pessoa ali.
+       Mandando um relógio velho, ela fica fora do ar para TODO MUNDO --
+       para o jogo, para o ranking e para quem for curioso. Segredo que
+       depende da boa educação alheia não é segredo. */
+    atualizado: (function () {
+      try { return presencaAgora() === "invisivel" ? agora - 600000 : agora; }
+      catch (e) { return agora; }
+    })()
   };
   await nuvemReq("pilotos/" + nuvemId(save.__name), {
     method: "PUT",
@@ -1077,6 +1140,19 @@ function aplicarPresente(p, g) {
       }
       p.ship = c.naves[c.naves.length - 1];
       partes.push(c.naves.length + " nave" + (c.naves.length === 1 ? "" : "s"));
+    }
+    /* ENTREGA AUTOMÁTICA DO NEONEBULA.
+       Assim que o pagamento é confirmado, o nível cai na conta pelo mesmo
+       cano de todo o resto — sem ninguém mexer à mão, e sem um segundo
+       jeito de entregar que um dia ficaria diferente deste. */
+    if (c.neo) {
+      try {
+        neoDar(p, c.neo.nivel, c.neo.dias);
+        const info = neoInfo(c.neo.nivel);
+        partes.push(info ? info.nome : "NeoNebula");
+        anota(info ? info.selo : "✦", (info ? info.nome : "NeoNebula") +
+              (c.neo.dias ? " por " + c.neo.dias + " dias" : ""));
+      } catch (e) {}
     }
   }
 

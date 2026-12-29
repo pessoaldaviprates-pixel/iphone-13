@@ -55,3 +55,60 @@ se encontrar `127.0.0.1` lá.
 - `test_v68` dica no carregamento, molduras, oferta, presentear amigo
 - `test_v69` save em dois lugares, bateria, aviso de pedido, teste fechado
 - `test_pix` chave Pix escondida, código copia e cola, entrega
+- `test_v70` a `test_v72` o que veio depois: painel, loja, ranqueada
+- `test_menu`, `test_menu2`, `test_menu3`, `test_menu4` o menu, as portas e a busca
+- `test_painel` o painel do dono: uma lista só, dar num toque, tirar na hora
+- `test_filas` as abas que rolam de lado, no mouse e no teclado
+- `test_exploracao` a exploração guardada: some direito, e volta inteira
+- `test_estacao` a Estação: canais, amigos, grupos, moderação e **um fluxo só**
+- `test_social` enquetes, `@everyone`/`@here` e eventos
+- `test_voz` a voz de verdade: dois navegadores com microfone de mentira,
+  ligação fechando, mudo, surdo, chamada — e nenhum fluxo a mais
+- `test_botoes` aperta CADA botão da Estação e cobra que ele faça alguma coisa
+- `test_perfil` foto, fontes, duas cores, blocos, castigos e o NeoNebula exposto
+
+## Dois hábitos que salvaram a bateria
+
+**Espere a condição, não o relógio.** `waitForTimeout(2200)` é uma aposta:
+passa num dia bom e falha num dia ruim, e aí ninguém sabe se o bug é do jogo
+ou do relógio. Use `waitForFunction`.
+
+**Limpe a nuvem falsa no começo, e feche o navegador no fim.** Sem a limpeza o
+teste herda a rodada anterior e só passa na primeira vez. Sem o `b.close()`
+ele passa e nunca termina, que na bateria é indistinguível de travar.
+
+## E uma regra que custou duas baterias
+
+**Não monte o `index.html` enquanto `testar.sh` estiver rodando.** O
+`montar.py` trunca e reescreve o arquivo; o teste que estiver carregando a
+página naquele instante lê um arquivo pela metade e falha com um erro que não
+existe. Editar `fonte/` durante a bateria é seguro — montar não é.
+
+**Não deixe um `fakefb` seu rodando ao chamar a bateria.** Cada teste sobe um
+Firebase falso *limpo* na porta 8099. Se já houver um ali, o da bateria não
+sobe, todos os testes dividem a mesma nuvem suja e dois ou três falham por
+herdarem o que o teste anterior deixou — com erro que parece bug de verdade.
+`pgrep -f 'node fakefb.js'` antes de começar resolve.
+
+
+## Duas pessoas num teste = dois navegadores
+
+Um teste que abre dois pilotos tem que dar um `newContext()` para **cada
+um**, e não duas `newPage()` no mesmo contexto.
+
+Duas páginas no mesmo contexto dividem a mesma fila de conexões. A
+Estação segura UM fluxo (SSE) aberto por página; duas dessas mais as
+leituras normais secavam a fila para o endereço do Firebase falso, e o
+`estEnviar` ficava esperando um socket que nunca chegava — **para
+sempre**, sem erro nenhum. O teste pendurava, e um teste pendurado é
+indistinguível de um teste pensando.
+
+Custou tempo de caça porque o mesmo código funciona com um piloto só e
+funciona no jogo de verdade: lá cada pessoa tem o seu navegador, que é
+exatamente o que um contexto separado imita.
+
+## Um teste que pode travar tem que dizer onde travou
+
+`test_avisos.js` guarda o nome da última etapa que passou e tem um
+relógio que derruba tudo em 90s com essa etapa no texto do erro. Sem
+isso, a única informação de um teste travado é "não terminou".

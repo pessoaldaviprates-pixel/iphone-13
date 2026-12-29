@@ -598,6 +598,101 @@ function protegido(fn, nome) {
 
 /* ---------- Relatório de novidades (sempre aberto no menu) ---------- */
 const NOVIDADES = [
+  { v: "9.2", itens: [
+      "A SUA FOTO APARECE DE VERDADE. Tinha um erro antigo: a foto (e o banner, e a fonte do nome, e o ícone de estado, e as suas cores) ficava salva só no seu aparelho e nunca ia para os outros. Você mudava o perfil inteiro e só você via. Agora vai tudo",
+      "E a foto de um amigo que acabou de trocar chega até você sem precisar fechar e abrir o jogo",
+      "TRÊS BOTÕES NOVOS: Jogo, Estação e Ajustes. No celular eles ficam embaixo, na mão; no computador viram uma fileira na esquerda, com a lista de conversas do lado, a conversa no meio e QUEM ESTÁ JOGANDO AGORA na direita",
+      "PORTA PREMIUM: quem assina o NeoNebula ganha um botão só dele, em cima de AMIGOS, com tudo o que a assinatura abriu separado por assunto — nome, fundo, atmosfera, tema, rastro e som",
+      "O ÍCONE DE ESTADO (🎮 🎧 📚 😴 🚀 👑) agora aparece do lado do seu nome no jogo inteiro, e não só dentro do seu perfil",
+      "O TOQUE DE AVISO toca quando chega mensagem. Antes ele só tocava na horinha de escolher o som",
+      "OS EFEITOS DE CLIQUE funcionam no celular: a onda nasce onde o seu dedo encostou e a faísca salta de verdade",
+      "A aba ARRUMAR virou uma lista só, com um interruptor por bloco. Antes eram duas listas e o bloco sumia de um lado para aparecer no outro",
+      "Quando uma entrega não dá certo, o painel diz POR QUE em vez de só \"não deu\"",
+      "DEZ TEMAS PARA O JOGO INTEIRO, em AJUSTES › Meu perfil › Jogo: Dark Nebula, Light Clean, Cyberpunk, Retrô Synthwave, Monocromático, OLED Black, Pastel Soft, Nature Moss, Solar Gold e Do meu jeito",
+      "TEM MODO CLARO DE VERDADE. Não é o escuro clareado: o fundo, os cartões, as letras, as sombras e as cores de destaque mudam todos juntos. Dá para jogar no sol",
+      "OLED BLACK é preto de verdade. Em celular com tela OLED o pixel preto desliga, e isso gasta menos bateria",
+      "DO MEU JEITO monta o tema com as SUAS duas cores do perfil, sem escolher nada duas vezes",
+      "A COR DE DESTAQUE ficou separada do tema: dá para ter o Cyberpunk com o destaque rosa. Quem já tinha escolhido a sua não perdeu nada",
+      "Cada tema foi conferido por conta, e não no olho: nenhuma letra do jogo pode ficar apagada demais em cima do fundo que ela escolheu"
+    ] },
+  { v: "9.1", itens: [
+      "SEM FOTO? VOCÊ GANHA UM ROBÔ. Cada conta tem o seu, cinza em fundo branco, montado a partir do seu nome — cabeça, olhos, antena, boca e detalhes diferentes. São mais de 1.500 robôs possíveis, e o seu é sempre o mesmo, no seu celular e no do seu amigo",
+      "MINI-AVATAR NO BATE-PAPO: a sua foto (ou o seu robô) aparece do lado de todas as mensagens. Antes eram três pessoas com nome começando em L e três bolinhas iguais",
+      "O DEGRADÊ DE 2 CORES SAIU DO BANNER e foi para o miolo do perfil — a área da bio, dos pronomes, dos emblemas e dos interesses. O banner virou a capa, escolhida separado: imagem sua ou um fundo pronto",
+      "BANNER DE IMAGEM: escolha uma foto do aparelho. Ela é recortada e encolhida para 640×360 aqui no seu celular antes de subir",
+      "O degradê agora tem ÂNGULO (0 a 360), formato reto, círculo ou leque, textura por cima (pontos, linhas ou ruído), movimento lento e oito combinações prontas para quem não quer escolher na mão",
+      "VIDRO FOSCO de verdade: desfoque e opacidade dos painéis, com a sua cor aparecendo por trás. Antes ele desfocava o preto, que é o mesmo que nada",
+      "PARTÍCULAS no banner: poeira, neve, chuva neon, brasas e estrelas",
+      "MOLDURAS DAS SEÇÕES (linha, neon, pixel, brilho e fita), cor dos títulos e ÍCONE DE ESTADO no lugar da bolinha — 🎮 jogando, 🎧 ouvindo, 📚 estudando e mais",
+      "As suas cores podem MUDAR COM A HORA DO DIA: continuam sendo as suas, só respiram junto com o relógio"
+    ] },
+  { v: "9.0", itens: [
+      "FOTO DE PERFIL: escolha uma imagem do aparelho. Ela é recortada no quadrado e encolhida para 96×96 no seu próprio celular antes de subir — uma foto de 4 MB vira 4 KB, e a lista de pilotos não pesa nada por causa disso",
+      "FONTES DO NOME: nove jeitos de escrever o seu nome, duas de graça. Nenhuma baixa nada, então funcionam sem internet",
+      "DUAS CORES SUAS no fundo do perfil, escolhidas em duas rodas de cor — uma em cima para a cor de cima, outra embaixo para a de baixo, com a faixa do meio mostrando o resultado. Vale com ou sem NeoNebula",
+      "O perfil virou uma janela alta, montada por blocos: Sobre mim, Emblemas, Interesses, Atividade recente, Amigos em comum e Coleção. Você escolhe quais aparecem e em que ordem",
+      "EMBLEMAS saem das conquistas que você já ganhou, e INTERESSES deixam você dizer o que gosta de jogar",
+      "BRILHO DO AVATAR: anel girando, faíscas, batimento e órbita",
+      "COR DO JOGO INTEIRO: troque o tom de destaque de todas as telas, não só do perfil. Mais toque de aviso e efeito de clique",
+      "O GLITCH DO NOME ESTAVA ILEGÍVEL — as sombras coloridas ficavam coladas na letra e o nome era um borrão o tempo todo. Agora o nome fica limpo e a falha acontece de vez em quando, que é o que um glitch deveria ser",
+      "O NEONEBULA saiu de dentro do perfil e foi para o alto da barra, com Bronze, Prata e Ouro à vista. Embaixo dele aparecem ofertas — e só quando existe alguma",
+      "CASTIGO SOB MEDIDA para o dono do jogo: uma setinha no perfil de qualquer pessoa, e você escolhe o número e se são segundos, minutos, horas ou dias. Dá para tirar só a fala, só a voz, ou as duas"
+    ] },
+  { v: "8.9", itens: [
+      "MENSAGEM CHEGAVA CORTADA. Tudo o que você escrevia com mais de 40 letras aparecia pela metade do outro lado — sem reticências, sem aviso, desde que a Estação existe. Consertado: agora vai inteiro",
+      "A conversa ficou com cara de conversa: a sua fala de um lado, a dos outros do outro, cada uma no seu balão. E o que a pessoa falou ficou maior que o nome dela",
+      "Digite @ e a lista de quem dá para marcar aparece sozinha. Setas para escolher, Enter para pôr o nome. Nada de acertar o apelido de cabeça",
+      "Busca no topo da barra: acha canal, sala de voz e conversa sem rolar",
+      "O seu cartão no canto de baixo ficou opaco — a lista passava por trás dele e o nome saía sujo",
+      "SALAS DE VOZ COM DONO: 40 coisas para fazer, em quatro grupos (A SALA, AS PESSOAS, O SOM, AS REGRAS). Trancar, pôr senha, limite de gente, calar, tirar, banir, mover, fazer ajudante, modo palestra, fila para falar com ✋, entrar calado, fase mínima, tirar quem some, anotar tudo e mais",
+      "Você é dono de TODAS as salas de voz, sempre — e a sala que estiver vazia fica de quem chegar primeiro, para ninguém ficar refém do engraçadinho",
+      "SERVIDORES E GRUPOS SAÍRAM. Criar servidor abria uma janela e não gravava nada, e uma comunidade dividida em cantinhos vazios é pior que uma cheia. Agora é um chat global só: #geral, #trocas e #ajuda, mais as conversas de um para um",
+      "Todo botão da Estação passou a ser apertado por um teste antes de cada versão. Botão que não faz nada agora reprova a publicação"
+    ] },
+  { v: "8.8", itens: [
+      "CHEGOU A VOZ: as salas da Estação abrem de verdade. O som vai direto de um aparelho para o outro, sem passar por servidor nenhum",
+      "Canal de voz de servidor entra na sala em vez de abrir conversa, e respeita a permissão de quem pode entrar",
+      "LIGAR PARA UMA PESSOA: do cartão de perfil, e o telefone dela toca na conversa de vocês com um botão ATENDER",
+      "A barra da voz fica sempre no pé da lateral: onde você está, quem está com você, 🎤 para se calar, 🎧 para não ouvir e ✕ para sair",
+      "A bolinha verde acende com o SOM, não com o clique — dá para ver quem está falando",
+      "Sair solta o microfone de verdade: a bolinha vermelha do navegador apaga junto",
+      "Em rede de escola ou empresa a ligação direta às vezes não fecha. Quando não fechar, o jogo DIZ, em vez de ficar rodando para sempre"
+    ] },
+  { v: "8.7", itens: [
+      "ENQUETES: o ＋ da barra de escrever cria uma pergunta com até cinco respostas. Todo mundo vota ali mesmo, e o resultado aparece na hora — mas só depois de você votar, para a barra não influenciar o seu voto",
+      "Dá para escolher se cabe marcar mais de uma resposta e se a enquete fecha sozinha em 1 hora, 6 horas, 1 dia ou 7 dias. Quem criou pode fechar antes no botão",
+      "@everyone avisa o canal inteiro e @here só quem está com o jogo aberto agora — e valem em português: @todos e @aqui fazem a mesma coisa",
+      "Chamar todo mundo é alarme, então tem dono: no servidor, quem tem a permissão; no grupo, quem é dono ou moderador; nos canais da Estação, a equipe. Quem não pode recebe um aviso na hora, em vez de a mensagem sair sem o chamado",
+      "Quem silenciou o canal continua silenciado mesmo com @everyone: silêncio que o alarme fura não é silêncio",
+      "EVENTOS: marque dia, hora e lugar, diga EU VOU e veja quem mais vai. O 📅 do cabeçalho abre tudo o que está marcado naquele canal",
+      "O jogo lembra você quinze minutos antes do evento que você disse que ia",
+      "Quem estiver numa versão antiga do jogo ainda vê a enquete e o evento como texto, em vez de ver um buraco na conversa"
+    ] },
+  { v: "8.6", itens: [
+      "SERVIDORES: crie o seu, com canais de texto e de voz, a partir de quatro modelos — ou entre num com um código de convite",
+      "CARGOS E PERMISSÕES: 50 permissões em cinco famílias (servidor, moderação, texto, voz e comunidade), com cor e emoji em cada cargo",
+      "Um cargo mais alto manda no mais baixo: ninguém mexe em quem está acima, nem entrega um cargo maior que o próprio",
+      "MODERAÇÃO: expulsar, banir para sempre, e castigo de 1 a 6 horas — de castigo a pessoa continua vendo tudo, mas não fala nem entra na voz",
+      "REGISTRO DE AUDITORIA: quem fez o quê e quando, e ninguém apaga",
+      "CONVITES com prazo (30 min a nunca vence) e limite de usos, e o histórico de banimentos",
+      "IMPULSOS: o NeoNebula dá 1 impulso no Bronze, 2 no Prata e 3 no Ouro. Dois impulsos sobem o servidor para o nível 1, sete para o 2 e catorze para o 3 — cada nível abre mais espaço de emoji e figurinha",
+      "TAG DO SERVIDOR: até 5 letras, custa 3 impulsos. Quem adotar leva a tag do lado do nome em toda a Estação, e quem clicar nela vê o servidor numa janelinha",
+      "EMOJIS E FIGURINHAS do servidor: o jogo redesenha tudo para 128×128 antes de guardar — um emoji de 256KB vira uns 8KB, senão a lista pesaria megabytes no celular de todo mundo",
+      "Configurações do servidor com 15 abas: visão geral, moderação, registro, canais, cargos, membros, convites, banimentos, emojis, figurinhas, tag, impulsos, comunidade, segurança e avisos externos"
+    ] },
+  { v: "8.5", itens: [
+      "CHEGOU O NEONEBULA: três níveis de assinatura (Bronze R$0,50 · Prata R$1 · Ouro R$3), cada um valendo 30 dias, com entrega automática assim que o Pix cai",
+      "COR E EFEITO NO NOME: escolha entre 18 cores e os efeitos Neon, Pulso, Glitch e Arco-íris — e todo mundo vê no bate-papo",
+      "PERFIL DE VERDADE: banner, bio, pronomes e um selo do seu nível. Clique no seu nome em QUALQUER lugar para abrir e editar — e tem botão de salvar, nada muda sem você mandar",
+      "12 FUNDOS DE PERFIL (três de graça) e 8 rastros de nave (três de graça)",
+      "MENSAGENS DIRETAS ganharam lugar próprio, com quem falou por último em cima e a última frase de cada conversa",
+      "ESTOU AQUI, OU NÃO: Disponível, Ausente, Não perturbe e Invisível. O Ausente entra sozinho depois de 5 minutos parado, e o Invisível deixa você jogar sem aparecer para ninguém",
+      "RECADO PERSONALIZADO com emoji e hora para sumir: “🔥 jogando a maratona”, some em 1 hora",
+      "NO CELULAR a sua luzinha vira um celularzinho — assim quem te chama sabe que você pode demorar",
+      "SILENCIAR canal, grupo ou conversa por 15 minutos, 1 hora, 8 horas, 24 horas ou até você religar",
+      "A barra dos canais ficou sólida: estava transparente demais e o nome dos canais brigava com o fundo",
+      "CORRIGIDO: no celular, a aba dos canais abria e não dava para fechar de volta. Agora fecha no ✕, tocando fora ou escolhendo um canal"
+    ] },
   { v: "8.4", itens: [
       "CHEGOU A ESTAÇÃO: o bate-papo de toda a comunidade, dentro do jogo. Fica em AMIGOS › Estação",
       "Três canais abertos: #geral para conversa solta, #trocas para trocar e vender, #ajuda para dúvida e dica",
@@ -1133,7 +1228,7 @@ function abrirNovidades() {
 }
 
 /* ---------- Versão do jogo ---------- */
-const VERSAO = "8.4";
+const VERSAO = "9.2";
 (function mostrarVersao() {
   const el = $("versao");
   if (el) el.textContent = "v" + VERSAO;
